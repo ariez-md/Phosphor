@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="text-scale" content="scale" />
+    <meta name="color-scheme" content="dark" />
+    <title>Phosphor — pixel clock, timer and stopwatch</title>
+    <meta
+      name="description"
+      content="A dot-matrix clock, countdown timer and stopwatch. Keyboard driven, works offline, nothing leaves the browser."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <h1 class="wordmark">phosphor</h1>
+        <p class="tagline">clock · timer · stopwatch, drawn as dots</p>
+      </header>
+
+      <div class="bezel">
+        <div class="screen">
+          <canvas id="matrix" aria-hidden="true"></canvas>
+          <p class="readout" id="readout">--:--</p>
+        </div>
+        <div class="vent" aria-hidden="true"></div>
+      </div>
+
+      <section class="panel" id="mode-panel">
+        <h2 class="sr-only">Mode</h2>
+        <div class="tabs" role="group" aria-label="Mode">
+          <button type="button" class="tab" data-mode="clock" aria-pressed="true">
+            Clock
+          </button>
+          <button type="button" class="tab" data-mode="timer" aria-pressed="false">
+            Timer
+          </button>
+          <button type="button" class="tab" data-mode="stopwatch" aria-pressed="false">
+            Stopwatch
+          </button>
+        </div>
+      </section>
+
+      <section class="panel" id="timer-setup" aria-label="Timer length" hidden>
+        <h2 class="panel-title">Length</h2>
+        <div class="chips">
+          <button type="button" class="chip" data-minutes="1">1 min</button>
+          <button type="button" class="chip" data-minutes="5">5 min</button>
+          <button type="button" class="chip" data-minutes="10">10 min</button>
+          <button type="button" class="chip" data-minutes="25">25 min</button>
+          <button type="button" class="chip" data-minutes="45">45 min</button>
+        </div>
+        <label class="field">
+          <span>Custom</span>
+          <input
+            id="custom-minutes"
+            type="number"
+            min="1"
+            max="180"
+            step="1"
+            inputmode="numeric"
+            value="10"
+          />
+          <span class="field-unit">minutes</span>
+        </label>
+      </section>
+
+      <section class="panel controls" id="controls" aria-label="Controls">
+        <button type="button" class="btn btn-primary" id="start">
+          <span id="start-label">Start</span>
+        </button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <button type="button" class="btn" id="lap" hidden>Lap</button>
+      </section>
+
+      <section class="panel" id="laps-panel" aria-label="Laps" hidden>
+        <h2 class="panel-title">Laps</h2>
+        <ol class="laps" id="laps"></ol>
+        <p class="empty" id="laps-empty">No laps yet.</p>
+      </section>
+
+      <footer class="foot">
+        <p class="keys">
+          <kbd>Space</kbd> start / pause
+          <span class="dot">·</span>
+          <kbd>R</kbd> reset
+          <span class="dot">·</span>
+          <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> mode
+          <span class="dot">·</span>
+          <kbd>L</kbd> lap
+        </p>
+        <p class="note">
+          Runs entirely in your browser. Your last mode and timer length are remembered
+          on this device.
+        </p>
+      </footer>
+
+      <p class="sr-only" id="announcer" role="status" aria-live="polite"></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
