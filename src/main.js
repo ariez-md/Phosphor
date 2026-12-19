@@ -330,7 +330,9 @@ function finishedFeedback() {
       { duration: 900, easing: "ease-in-out" },
     );
   }
-  els.start.focus();
+  // Start is disabled once a timer is spent, and a disabled element cannot
+  // hold focus. Reset is the next useful action, so it takes the focus.
+  els.reset.focus();
 }
 
 /* Wiring ----------------------------------------------------------------- */
